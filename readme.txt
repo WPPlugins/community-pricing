@@ -2,11 +2,11 @@
 Contributors: mmcplugins
 Tags: woocommerce, community pricing, dynamic pricing, group buy, discount threshold
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
 WC requires at least: 8.0
-WC tested up to: 10.9
-Stable tag: 2.0.0
+WC tested up to: 11.3
+Stable tag: 2.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -92,6 +92,17 @@ Not available — not in PRO either.
 Yes. Deactivate LITE, activate PRO; campaign meta is migrated. Do not run both plugins at once. Guide: [Coming from LITE](https://communitypricingpro.com/community-pricing-technical-manual/coming-from-lite/).
 
 == Changelog ==
+
+= 2.0.3 =
+* Requires PHP 8.0. Verified on PHP 8.0.30, 8.1.34, 8.2.36, 8.3.37, and 8.4.28.
+
+= 2.0.2 =
+* Requires PHP 8.2. Verified on PHP 8.2.36, 8.3, and 8.4.
+
+= 2.0.1 =
+* Inclusive-tax shops: equalization compares the cash the customer paid (line net + tax, rounded to the store decimals) with the final community price, so a €100 order and a €90 final price record €10 and an order already at €90 does not record €0.00
+* Order lookup is limited to shop orders (HPOS refunds are not treated as campaign orders)
+* Tested up to WordPress 7.2 and WooCommerce 11.3
 
 = 2.0.0 =
 * Product contract: usable-minimal FREE for wp.org → PRO path

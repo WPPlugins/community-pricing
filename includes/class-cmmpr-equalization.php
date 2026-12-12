@@ -47,6 +47,7 @@ class CMMPR_Equalization {
 
 		$order_ids = wc_get_orders(
 			array(
+				'type'         => 'shop_order',
 				'limit'        => -1,
 				'status'       => $statuses,
 				'date_created' => "{$start_date}...{$end_date}",
@@ -64,7 +65,7 @@ class CMMPR_Equalization {
 
 		foreach ( $order_ids as $order_id ) {
 			$order = wc_get_order( $order_id );
-			if ( ! $order ) {
+			if ( ! is_a( $order, 'WC_Order' ) || is_a( $order, 'WC_Order_Refund' ) ) {
 				continue;
 			}
 
@@ -78,12 +79,19 @@ class CMMPR_Equalization {
 				if ( $qty <= 0 ) {
 					continue;
 				}
+				$decimals        = function_exists( 'wc_get_price_decimals' ) ? wc_get_price_decimals() : 2;
 				$paid_unit_price = (float) $item->get_total() / $qty;
-				if ( $paid_unit_price > $final_price ) {
-					$equalization_amount += ( $paid_unit_price - $final_price ) * $qty;
+				if ( function_exists( 'wc_prices_include_tax' ) && wc_prices_include_tax() ) {
+					$paid_unit_price += (float) $item->get_total_tax() / $qty;
+				}
+				$paid_unit_price = round( $paid_unit_price, $decimals );
+				$final_unit      = round( (float) $final_price, $decimals );
+				if ( $paid_unit_price > $final_unit ) {
+					$equalization_amount += round( ( $paid_unit_price - $final_unit ) * $qty, $decimals );
 				}
 			}
 
+			$equalization_amount = round( $equalization_amount, function_exists( 'wc_get_price_decimals' ) ? wc_get_price_decimals() : 2 );
 			if ( $equalization_amount <= 0 ) {
 				continue;
 			}

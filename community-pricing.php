@@ -3,8 +3,9 @@
  * Plugin Name:       Community Pricing for WooCommerce
  * Plugin URI:        https://communitypricingpro.com/how-community-pricing-works/
  * Description:       Community pricing for WooCommerce: one threshold, live price from paid sales, essential logs. At campaign end LITE calculates equalization - you complete it manually (PRO automates).
- * Version:           2.0.0
+ * Version:           2.0.3
  * Requires at least: 6.2
+ * Tested up to:      7.2
  * Requires PHP:      8.0
  * Requires Plugins:  woocommerce
  * Author:            MMC Plugins
@@ -13,7 +14,7 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * WC requires at least: 8.0
- * WC tested up to:   10.9
+ * WC tested up to:   11.3
  *
  * @package CommunityPricing
  */
@@ -57,7 +58,7 @@ add_action( 'admin_init', function() {
 });
 
 // Define constants.
-define( 'CMMPR_VERSION', '2.0.0' );
+define( 'CMMPR_VERSION', '2.0.3' );
 define( 'CMMPR_PLUGIN_FILE', __FILE__ );
 define( 'CMMPR_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CMMPR_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
