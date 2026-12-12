@@ -1,0 +1,4 @@
+#woocommerce-product-data ul.wc-tabs li.cmmpr_pricing_tab a:before {
+	content: "\f185";
+	font-family: Dashicons, sans-serif;
+}
